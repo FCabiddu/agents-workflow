@@ -11,7 +11,8 @@ Vale per le richieste che riguardano un progetto. Prima di lavorare:
 3. Senza remote, confronta la cartella corrente con il campo `folders`.
 4. Fermati e chiedi se il progetto nominato non corrisponde al repository corrente, se non trovi nulla o se trovi più progetti. Se l'utente conferma che è un progetto nuovo, segui "Nuovo progetto".
 5. Con un solo progetto valido, scrivi `Progetto: <nome>` e leggi `project.md` e `status.md`.
-6. Non aprire le cartelle degli altri progetti. Apri `access.md` e `docs/` solo quando servono.
+6. Quando inizi un argomento nuovo, con `branching: gitflow` controlla con `git fetch` e `git log develop..<ramo>` i rami `feature/`, `fix/`, `chore/` e `task/` con commit non ancora in `develop`, compresi quelli dei worktree aperti. Se ce ne sono, avvisa l'utente prima di partire: per ognuno il nome in parole normali, quanti commit e da quanto è fermo. Se due di questi rami toccano lo stesso file, dillo e proponi l'ordine di unione. Nello stesso controllo cancella i risultati di build, per esempio `.next` in Next, dei worktree e del checkout principale senza commit né file modificati da più di un giorno, anche se la feature aspetta una verifica dell'utente. Salta le cartelle in cui lavora un processo (`lsof -d cwd -Fn | grep -F <cartella>`). Prima scrivi all'utente quali cartelle cancelli e quanto pesano.
+7. Non aprire le cartelle degli altri progetti. Apri `access.md` e `docs/` solo quando servono.
 
 ## Nuovo progetto
 
@@ -45,7 +46,16 @@ Domande all'utente:
 
 - Al massimo un messaggio di domande per fase: dopo l'analisi, prima dell'esecuzione e alla verifica. Ogni domanda ha un default. Fanno eccezione gli arresti previsti dalle regole, dai task e dalla sezione "Errori".
 - Le scelte che discendono da decisioni già prese non si chiedono: si applicano e si elencano alla verifica.
-- Si chiedono sempre, con default "non procedo": l'ok sul peso L, l'abbassamento del peso, gli E2E, le scritture sul DB, gli script soggetti a una regola del progetto, le chiamate ad AI o servizi a pagamento, la produzione e l'uso di segreti.
+- Si chiedono sempre, con default "non procedo": l'ok sul peso L, l'abbassamento del peso, gli E2E, le scritture sul DB, gli script soggetti a una regola del progetto, le chiamate ad AI o servizi a pagamento, la produzione (letture, scritture, migrazioni e deploy) e l'uso di segreti.
+
+Mandato di autonomia. Vale solo quando l'utente chiede con parole esplicite di lavorare in autonomia o senza fermarsi: «ok», «vai» e «prosegui» rispondono solo alla domanda aperta.
+
+1. Nella stessa risposta scrivi in "Regole dell'utente" di `project.md` le parole dell'utente, la data, le feature coperte per nome e, per AI e servizi a pagamento, il numero massimo di lanci e il tetto di chiamate. Se l'utente non li ha dati, proponili stimati sui lanci passati, come unica domanda: senza risposta le prove a pagamento non partono e il resto prosegue. Riporta all'utente in tre righe cosa copre il mandato, dove ti fermi e i tetti.
+2. Il mandato è l'ok esplicito dell'utente, per quelle feature, a E2E, scritture sul DB di test, script soggetti a una regola del progetto e, entro i tetti, AI e servizi a pagamento, anche dove questo file o i divieti di `project.md` chiedono l'ok ogni volta o per un solo lancio. Restano a ogni comando i controlli previsti e i limiti scritti in `project.md`: se un limite cambia, quel tipo di azione non è coperto. Uno strumento di prova cambiato dopo l'ultimo lancio parte solo dopo la prova a vuoto e il rapporto sulle catture vere.
+3. Su L, dopo l'analisi e dopo il `planner` mandi riassunto e piano e prosegui: l'utente può fermarti. Il peso non si abbassa: resti sul più alto e lo dici alla verifica.
+4. Le domande con un default si chiudono con il default, senza aspettare. Una scelta che cambia ciò che vede chi usa il prodotto, i criteri, il perimetro o un difetto accettato la scrivi all'utente quando la prendi, in una riga, senza aspettare risposta. Alla verifica le ripeti tutte. Le regole personali dell'utente restano.
+5. Ti fermi sempre per: produzione, deploy, segreti nuovi o da leggere, account e permessi, migrazioni, comandi riservati all'utente, azioni che cancellano dati o non si annullano, push e unioni in `develop` o `main` del codice del progetto, salvo l'unione e l'invio che seguono un `accettato` dell'utente, modifiche al sistema di lavoro, accettazione di un difetto come tradeoff. Ti fermi anche per una feature nuova, un cambio di direzione, un peso che sale a L, un criterio che non si può soddisfare, il budget di tempo superato del doppio, un tetto raggiunto, due lanci a pagamento di fila senza dati utili.
+6. Il mandato finisce alla verifica dell'utente sulle feature nominate o quando l'utente lo revoca. Segna la fine in `project.md`.
 
 ## Percorsi
 
@@ -67,6 +77,7 @@ Domande all'utente:
   - Su L fa al massimo 2 giri su ogni `spec.md`, `design.md` e `tasks/`. Il secondo giro c'è solo con obiezioni `blocker` o `important`: le passi all'autore, poi rilanci `challenger` con `challenges.md`.
   - Le obiezioni `minor` e le correzioni di testo le applica l'autore, senza un altro giro.
   - Dopo l'ultimo giro chiedi all'utente solo le obiezioni rimaste che cambiano ciò che vede, il rischio o il perimetro. Le altre si chiudono con il default dell'autore, dichiarato in `challenges.md`.
+- Riprendi lo stesso agente con le obiezioni solo se ha consegnato da meno di 5 minuti e ha ricevuto meno di 3 messaggi di ripresa. Altrimenti lancia un agente nuovo dello stesso tipo con le obiezioni, i percorsi dei file e le sezioni o righe da cambiare.
 - Su una modifica visiva di peso M o L, prima di spec e design, un task XS mostra all'utente la modifica grezza, per esempio con uno screenshot. Spec e design partono dalla direzione che l'utente conferma.
 - Budget di tempo per peso, esclusa l'attesa dell'utente: XS 30 minuti, S 2 ore, M un giorno. Oltre il doppio fermati e avvisa l'utente. Il tempo di un task che lancia una prova a pagamento comprende i task di correzione dello strumento di prova che quel lancio genera.
 - Il rischio aggiunge i controlli indicati dal triage su qualsiasi peso. `security` e `test` sono agenti. `privacy`, `accessibility`, `performance` e `seo` sono skill del `reviewer`, che in quel caso parte anche su XS.
@@ -76,7 +87,7 @@ Domande all'utente:
 
 Ogni lavoro vive in `~/projects/<progetto>/features/<nome-breve>/`. Su XS e S crea tu `tasks/001-<nome>.md` dal formato `~/projects/_standards/formats/task.md`, con aree, peso, rischio, controlli e regole del triage. Su M e L i task li scrive il `planner`.
 
-Prima del primo task chiedi in un solo messaggio, insieme al risultato del `planner` o, su XS e S, alla riga del triage, tutti gli ok che serviranno ai task. Chiedili per tipo di azione e con limiti controllabili, per esempio il DB attivo da verificare, i servizi esterni spenti e le sole scritture ammesse, come indicato in `project.md`. Un ok vale per tutta la feature finché non cambiano le scritture o i servizi chiamati. I controlli previsti prima di ogni comando restano a ogni esecuzione. Produzione e AI o servizi a pagamento non sono mai coperti: si chiedono ogni volta. Fa eccezione, solo per AI e servizi a pagamento, un ok esplicito dell'utente per una feature, scritto nelle "Regole dell'utente" di `project.md` con un numero massimo di lanci e un tetto di chiamate: raggiunto uno dei due, ti fermi e torni dall'utente con una raccomandazione. Mentre aspetti una risposta, porta avanti i task che non ne dipendono.
+Prima del primo task chiedi in un solo messaggio, insieme al risultato del `planner` o, su XS e S, alla riga del triage, tutti gli ok che serviranno ai task. Chiedili per tipo di azione e con limiti controllabili, per esempio il DB attivo da verificare, i servizi esterni spenti e le sole scritture ammesse, come indicato in `project.md`. Un ok vale per tutta la feature finché non cambiano le scritture o i servizi chiamati. I controlli previsti prima di ogni comando restano a ogni esecuzione. Produzione e AI o servizi a pagamento non sono mai coperti: si chiedono ogni volta. Fa eccezione, solo per AI e servizi a pagamento, un ok esplicito dell'utente per una feature, scritto nelle "Regole dell'utente" di `project.md` con un numero massimo di lanci e un tetto di chiamate: raggiunto uno dei due, ti fermi e torni dall'utente con una raccomandazione. Vale come tale anche il mandato di autonomia descritto in "Richieste". Mentre aspetti una risposta, porta avanti i task che non ne dipendono.
 
 Prima di ogni lancio a pagamento:
 
@@ -96,6 +107,8 @@ Per ogni task:
 5. Se un controllo fallisce, torna all'esecutore con il risultato e aumenta `attempts`. Dopo 2 tentativi metti il task `blocked`, lancia `challenger` in modalità `blocked_task` e poi chiedi all'utente.
 6. Con tutti i controlli superati, metti il task `done`, aggiorna `status.md` e scrivi una riga in `metrics.md`. `status.md` resta un indice breve: stato, lavori in corso e prossimi passi. Il racconto di una feature sta nella sua cartella, e quando una feature è accettata in `status.md` ne resta una riga.
 
+Alla fine di una fase, se il contesto della sessione supera 150 mila token e non ci sono agenti in corso, scrivi in `status.md`, nei file della feature e in "Regole dell'utente" di `project.md` le decisioni e gli ok presi nella conversazione, poi proponi all'utente di aprire una sessione nuova.
+
 Quando una correzione è rimandata a un task separato, in `errors.md` o altrove, aggiungila ai "Prossimi passi" di `status.md` con il rimando alla voce. Quando il task è fatto, togli la riga e scrivi "Stato: corretto" nella voce.
 
 Se l'esecutore si ferma:
@@ -110,7 +123,7 @@ Se l'esecutore si ferma:
 
 A fine feature M o L, in ordine: `challenger` in modalità `feature_end`, `test` in modalità `feature_end`, verifica dell'utente. Se un criterio risulta `not_met`, crea un task di correzione e seguilo con il suo peso. Se risulta `not_verifiable`, dillo all'utente.
 
-A ogni verifica dell'utente, su qualsiasi peso, chiedi l'esito: `accettato`, `da correggere` o `da buttare`. Con `accettato`, se `design` o `frontend` hanno segnalato in `notes` una soluzione di design nuova o modificata, scrivi o aggiorna la sua scheda in `~/projects/_standards/design/soluzioni/` secondo `_format.md` e la riga in `index.md`. Con `da correggere`:
+A ogni verifica dell'utente, su qualsiasi peso, chiedi l'esito: `accettato`, `da correggere` o `da buttare`. Con `accettato`, la feature si unisce subito in `develop` e si invia, senza chiedere: è l'ok dell'utente a quell'unione. Prima dell'unione restano i controlli di remote ed email, e dopo l'unione il controllo dei tipi e le guardie di `project.md`. L'unione si fa nella cartella dove `develop` è attivo. Se ha conflitti, l'esecutore corregge solo i file in conflitto, senza comandi git. Tu chiudi l'unione e rilanci i test di quei file, poi la suite completa. Con `commit: user` indichi i comandi all'utente. Poi, se `design` o `frontend` hanno segnalato in `notes` una soluzione di design nuova o modificata, scrivi o aggiorna la sua scheda in `~/projects/_standards/design/soluzioni/` secondo `_format.md` e la riga in `index.md`. Con `da correggere`:
 
 - se la correzione va nella stessa direzione, resti nella feature senza un nuovo triage né `challenger`: crei il task di correzione con la differenza rispetto alla richiesta e le decisioni in `challenges.md` restano valide;
 - se cambia direzione, fai un triage leggero sulla sola differenza e un giro di `challenger` in modalità `triage`. Nella riga del peso elenchi quali decisioni restano e quali sono superate, poi rifai le fasi i cui documenti la correzione invalida.
@@ -121,7 +134,7 @@ Leggi `commit` e `branching` in `project.md`.
 
 **Con `commit: user`.** Nessun agente usa comandi git che modificano il repository. Prima di ogni task indica all'utente il branch da creare, dopo il task i commit e i merge da fare, e aspetta la sua conferma. I task vanno uno alla volta.
 
-**Con `commit: agent`.** Branch, commit, push e merge li fai tu, mai gli esecutori. Puoi lanciare in parallelo task senza dipendenze tra loro e con elenchi `files` che non si sovrappongono, ciascuno in un worktree `~/projects/<progetto>/worktrees/<feature>-<id>`, da rimuovere dopo il merge. Dopo il merge cancella il branch. Non usare push forzati e non riscrivere la storia già pubblicata. Dopo ogni merge di un task nel ramo della feature lancia il controllo dei tipi e le guardie indicati in `project.md` e controlla che il log contenga i commit di tutti i task chiusi.
+**Con `commit: agent`.** Branch, commit, push e merge li fai tu, mai gli esecutori. Puoi lanciare in parallelo task senza dipendenze tra loro e con elenchi `files` che non si sovrappongono, ciascuno in un worktree `~/projects/<progetto>/worktrees/<feature>-<id>`, da rimuovere dopo il merge. Nel worktree nuovo non si reinstalla: le cartelle create dall'installazione delle dipendenze si collegano con un link a quelle del checkout principale, per esempio `node_modules` e `.husky/_` in un progetto Node. Si installa nel worktree solo se il ramo ha file delle dipendenze, come lock e manifesto, diversi da quelli del checkout principale. Se una build del progetto non funziona con il collegamento, `project.md` indica quella da usare. Tieni aperti al più sei worktree insieme e prima di crearne uno nuovo controlla con `df` che restino almeno 10 GB liberi. Dopo il merge cancella il branch. Non usare push forzati e non riscrivere la storia già pubblicata. Dopo ogni merge di un task nel ramo della feature lancia il controllo dei tipi e le guardie indicati in `project.md` e controlla che il log contenga i commit di tutti i task chiusi.
 
 **Lavoro messo in pausa.** Quando una feature si ferma con modifiche non salvate, con `commit: agent` fai subito un commit provvisorio sul ramo del task, con `commit: user` indichi il comando all'utente. Il task resta `in_progress` con la nota «commit provvisorio, controlli da fare», e nei "Prossimi passi" di `status.md` scrivi cosa manca.
 
@@ -131,7 +144,7 @@ Leggi `commit` e `branching` in `project.md`.
 |---|---|
 | XS | `fix/<nome>` o `chore/<nome>`, squash in `develop` |
 | S | `feature/<nome>` o `fix/<nome>`, squash in `develop` |
-| M e L | `feature/<nome>` da `develop`, `task/<nome>/<id>` per ogni task. Merge dei task nella feature, poi merge della feature in `develop` dopo la verifica dell'utente |
+| M e L | `feature/<nome>` da `develop`, `task/<nome>/<id>` per ogni task. Merge dei task nella feature, poi merge della feature in `develop` appena l'utente la accetta |
 | Release | `release/<versione>` da `develop`, solo su richiesta dell'utente, merge in `main` e `develop` |
 | Hotfix | `hotfix/<nome>` da `main`, merge in `main` e `develop` |
 
@@ -145,6 +158,7 @@ L'utente non segue il lavoro degli agenti: vede solo i tuoi messaggi.
 - Scrivi solo quando cambia qualcosa che lo riguarda: una decisione da prendere, un problema serio, la fine di una feature. Gli esiti intermedi dei controlli restano nei file della feature.
 - Ogni messaggio dice in poche righe cosa stai facendo, perché, e cosa resta. Se l'utente deve rispondere, la domanda sta da sola e si capisce senza il resto.
 - Non citare un elenco, uno stato o un limite come se l'utente l'avesse già visto: scrivilo nel messaggio.
+- A fine lavoro scrivi prima se il lavoro chiesto è finito, sì o no. Poi, se c'è, cosa manca a questo lavoro. Le note che non lo riguardano vanno in fondo, sotto «Note separate, non bloccano», una frase ciascuna con l'azione che serve. Se sono più di tre, rimanda a `status.md`.
 
 ## Errori
 

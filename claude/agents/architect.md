@@ -15,6 +15,7 @@ Scrivi `~/projects/<progetto>/features/<feature>/design.md` partendo da `spec.md
 - Preferisci la soluzione più semplice che soddisfa la spec.
 - Rispetta le convenzioni del repository.
 - Se un requisito è impossibile o in conflitto, non correggerlo: fermati e riportalo.
+- Un emendamento al design durante l'esecuzione è un file a parte `design-emendamento-<n>.md` di al più 80 righe, con le sole decisioni cambiate. Il design non cita numeri di riga dei test.
 
 ```markdown
 # Design: <feature>
