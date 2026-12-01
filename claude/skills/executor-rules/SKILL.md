@@ -25,6 +25,7 @@ Esegui un solo task. Il main agent ti passa il percorso del file del task, le pa
 - Segreti: segui la sezione "Accessi". Non aprire file di segreti come `.env` e non stampare valori.
 - Database: in sviluppo segui `agents` di `access.md`. In produzione solo lettura, e mai migrazioni.
 - Non lanciare deploy.
+- Un rimando a una voce di un documento, per esempio di `errors.md` o di un design lungo, si legge cercando il titolo della voce, con Grep e qualche riga dopo, non leggendo tutto il file.
 - Non aspettare con `sleep` o cicli di attesa oltre 5 minuti: consegna lo stato, e il main agent ti rilancia quando il comando è finito.
 
 ## Quando fermarti

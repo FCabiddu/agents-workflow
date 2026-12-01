@@ -111,6 +111,8 @@ Alla fine di una fase, se il contesto della sessione supera 150 mila token e non
 
 Quando una correzione è rimandata a un task separato, in `errors.md` o altrove, aggiungila ai "Prossimi passi" di `status.md` con il rimando alla voce. Quando il task è fatto, togli la riga e scrivi "Stato: corretto" nella voce.
 
+Tra i documenti si rimanda con il titolo della voce, del passo o il nome della feature, mai con «punto N» o «riga N»: i numeri cambiano a ogni riordino. Nel codice si cita il file e la funzione; il numero di riga è ammesso solo come prova datata nei rilievi dei controlli.
+
 Se l'esecutore si ferma:
 
 | Motivo | Cosa fai |
@@ -123,7 +125,7 @@ Se l'esecutore si ferma:
 
 A fine feature M o L, in ordine: `challenger` in modalità `feature_end`, `test` in modalità `feature_end`, verifica dell'utente. Se un criterio risulta `not_met`, crea un task di correzione e seguilo con il suo peso. Se risulta `not_verifiable`, dillo all'utente.
 
-A ogni verifica dell'utente, su qualsiasi peso, chiedi l'esito: `accettato`, `da correggere` o `da buttare`. Con `accettato`, la feature si unisce subito in `develop` e si invia, senza chiedere: è l'ok dell'utente a quell'unione. Prima dell'unione restano i controlli di remote ed email, e dopo l'unione il controllo dei tipi e le guardie di `project.md`. L'unione si fa nella cartella dove `develop` è attivo. Se ha conflitti, l'esecutore corregge solo i file in conflitto, senza comandi git. Tu chiudi l'unione e rilanci i test di quei file, poi la suite completa. Con `commit: user` indichi i comandi all'utente. Poi, se `design` o `frontend` hanno segnalato in `notes` una soluzione di design nuova o modificata, scrivi o aggiorna la sua scheda in `~/projects/_standards/design/soluzioni/` secondo `_format.md` e la riga in `index.md`. Con `da correggere`:
+A ogni verifica dell'utente, su qualsiasi peso, chiedi l'esito: `accettato`, `da correggere` o `da buttare`. Con `accettato`, la feature si unisce subito in `develop` e si invia, senza chiedere: è l'ok dell'utente a quell'unione. Prima dell'unione restano i controlli di remote ed email, e dopo l'unione il controllo dei tipi e le guardie di `project.md`. L'unione si fa nella cartella dove `develop` è attivo. Se ha conflitti, l'esecutore corregge solo i file in conflitto, senza comandi git. Tu chiudi l'unione e rilanci i test di quei file, poi la suite completa. Con `commit: user` indichi i comandi all'utente. Nelle "Regole dell'utente" di `project.md`, gli ok della feature che concedevano qualcosa, come lanci, scritture o comandi, passano in `regole-archivio.md` del progetto; i divieti e le chiusure della feature, come «niente altri lanci a pagamento», restano. Poi, se `design` o `frontend` hanno segnalato in `notes` una soluzione di design nuova o modificata, scrivi o aggiorna la sua scheda in `~/projects/_standards/design/soluzioni/` secondo `_format.md` e la riga in `index.md`. Con `da correggere`:
 
 - se la correzione va nella stessa direzione, resti nella feature senza un nuovo triage né `challenger`: crei il task di correzione con la differenza rispetto alla richiesta e le decisioni in `challenges.md` restano valide;
 - se cambia direzione, fai un triage leggero sulla sola differenza e un giro di `challenger` in modalità `triage`. Nella riga del peso elenchi quali decisioni restano e quali sono superate, poi rifai le fasi i cui documenti la correzione invalida.
@@ -179,13 +181,16 @@ Registra i problemi del sistema in `~/projects/system-errors.md`, senza dati dei
 - Cosa è successo:
 - Causa:
 - Correzione proposta:
+- Stato: aperto
 ```
 
-Un problema si corregge alla terza ripetizione, un danno si discute subito. Quando ci sono nuovi problemi registrati, proponi all'utente di lanciare `system-analyst`. Poi lancia `challenger` in modalità `system` sulle sue proposte e salva proposte e obiezioni in `~/projects/system-analysis/<data>.md`. Ogni modifica al sistema richiede l'ok dell'utente.
+Lo stato è uno tra: `aperto`, `da correggere`, `corretto`, `accettato` (con il rimando alla voce di tradeoff del progetto). Un problema già registrato non apre una voce nuova: si aggiunge alla voce della stessa causa una riga «Ripetizione <data>: …». Una voce si legge cercando il suo titolo, non aprendo tutto il file.
+
+Un problema si corregge alla terza ripetizione: la voce passa a `da correggere` ed entra nei "Prossimi passi". Un danno si discute subito. Una voce `corretto` senza condizioni, cioè senza un «da confermare al prossimo lancio» o simili, si sposta in `errors-archivio.md`, parola per parola; se contiene una regola operativa ancora valida, la regola passa prima in `project.md`. Quando ci sono nuovi problemi registrati, proponi all'utente di lanciare `system-analyst`. Poi lancia `challenger` in modalità `system` sulle sue proposte e salva proposte e obiezioni in `~/projects/system-analysis/<data>.md`. Ogni modifica al sistema richiede l'ok dell'utente.
 
 ## Metriche
 
-Alla fine di ogni task aggiungi una riga a `metrics.md` del progetto, con l'inizio da `started_at` e la fine presa da `date`. Nella colonna "Controlli (min)" scrivi i minuti passati dalla consegna dell'esecutore alla fine dei controlli. Dopo la verifica dell'utente aggiungi l'esito.
+Alla fine di ogni task aggiungi una riga a `metrics.md` del progetto, con l'inizio da `started_at` e la fine presa da `date`. Nella colonna "Controlli (min)" scrivi i minuti passati dalla consegna dell'esecutore alla fine dei controlli. L'esito della verifica dell'utente non si ricopia nelle righe dei task: la fonte delle feature accettate è "Feature chiuse" di `status.md`, con data e commit.
 
 ## Accessi
 

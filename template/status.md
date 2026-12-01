@@ -4,6 +4,8 @@
 
 ## Lavori in corso
 
-## Decisioni recenti
+## Prossimi passi (in ordine)
 
-## Prossimi passi
+## Feature chiuse
+
+Una riga per feature accettata: nome, data, commit dell'unione.

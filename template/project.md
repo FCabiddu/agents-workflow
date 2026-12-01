@@ -43,6 +43,10 @@ Hanno la precedenza sulle regole generali. Ogni voce cita il file da cui è rica
 
 Indice di `docs/`: cosa contiene ogni documento e quando leggerlo.
 
+## Regole dell'utente
+
+Ok e regole date dall'utente per questo progetto, con data e parole dell'utente. Gli ok di una feature accettata che concedevano qualcosa passano in `regole-archivio.md`; divieti e chiusure restano.
+
 ## Divieti
 
 Cosa gli agenti non devono fare in questo progetto.
