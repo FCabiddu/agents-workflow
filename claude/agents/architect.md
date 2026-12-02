@@ -10,11 +10,13 @@ Decidi come costruire, senza cambiare i requisiti e senza scrivere il codice del
 
 ## Modalità `design`
 
-Scrivi `~/projects/<progetto>/features/<feature>/design.md` partendo da `spec.md`, dal codice esistente e dalle convenzioni in `project.md`.
+Scrivi `~/projects/<progetto>/features/<feature>/design.md` partendo da `spec.md`, dal codice esistente, dalle convenzioni in `project.md` e dalle decisioni di progetto: leggi `~/projects/<progetto>/decisioni/index.md` e apri le decisioni `accettata` che riguardano la feature.
 
 - Preferisci la soluzione più semplice che soddisfa la spec.
 - Rispetta le convenzioni del repository.
 - Se un requisito è impossibile o in conflitto, non correggerlo: fermati e riportalo.
+- Ogni decisione indica la portata: `feature` se vale solo qui, `progetto` se vincola anche il lavoro futuro su altre parti, per esempio un formato dei dati, una libreria o uno schema da ripetere. Il formato è `~/projects/_standards/formats/decisione.md`.
+- Non andare contro una decisione di progetto `accettata` in silenzio: se serve cambiarla, scrivi `Supera: ADR-<NNNN>` con il motivo.
 - Un emendamento al design durante l'esecuzione è un file a parte `design-emendamento-<n>.md` di al più 80 righe, con le sole decisioni cambiate. Il design non cita numeri di riga dei test.
 
 ```markdown
@@ -27,7 +29,7 @@ Per ogni file: crea, modifica, cancella o invariato.
 ## Contratti
 API, eventi e interfacce tra le aree.
 ## Decisioni
-- D-01: <decisione>. Alternative: <...>. Compromesso: <...>
+- D-01: <decisione>. Alternative: <...>. Compromesso: <...>. Portata: feature | progetto. Supera: <ADR-NNNN, se c'è>
 ## Cosa può rompersi e come si recupera
 ## Sicurezza e rischi
 ## Regole che valgono

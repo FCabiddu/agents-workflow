@@ -33,7 +33,7 @@ risk_paths:              # parti sensibili del progetto
 
 ## Convenzioni del repository
 
-Hanno la precedenza sulle regole generali. Ogni voce cita il file da cui è ricavata.
+Hanno la precedenza sulle regole generali, ma non sulle decisioni di progetto in `decisioni/`. Ogni voce cita il file da cui è ricavata.
 
 - Convenzioni:
 - Debito tecnico, da non imitare e da non correggere senza richiesta:

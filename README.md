@@ -14,6 +14,8 @@ One AI agent on a long task tends to lose context, skip checks, make decisions n
 - **Separation of roles.** The agent that writes the code is never the one that reviews it. The agent that makes a decision is never the one that challenges it.
 - **Proportional process.** A typo fix doesn't go through architecture review. A payment flow does.
 - **Everything on file.** Specs, designs, tasks, objections, checks and metrics live in versioned Markdown, so any session (human or AI) can pick the work up again.
+- **Decisions outlive features.** A design decision that binds the whole project is promoted, on acceptance, to a project-level decision record (ADR). Triage, architect, planner, reviewer and challenger read them, and changing one takes an explicit `Supera:` (supersedes).
+- **One word, one meaning.** A short glossary fixes the system's terms, in the spirit of ASD-STE100 controlled language: no synonyms across instructions and documents.
 - **Human in the loop where it counts.** Production, secrets, database writes, paid AI calls and final acceptance always need my explicit OK.
 - **The system improves itself.** Errors are logged, recurring ones get fixed, and a dedicated agent proposes changes to the workflow based on real sessions.
 
@@ -105,6 +107,7 @@ All projects live in one private workspace, with one folder per project:
     ├── errors.md        ← project errors, with occurrence count
     ├── metrics.md       ← one row per task: weights, duration, attempts, check time
     ├── docs/
+    ├── decisioni/       ← project-level decision records (ADR-NNNN), with an index
     └── features/<feature>/
         ├── spec.md
         ├── design.md

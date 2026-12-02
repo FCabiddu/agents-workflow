@@ -13,7 +13,7 @@ weight: S
 weight_assigned: S          # peso iniziale, non cambia
 risk: []
 checks: []
-standards: []               # ID delle regole: Q-, profilo di stack, controlli
+standards: []               # ID delle regole: Q-, profilo di stack, controlli, ADR- del progetto
 depends_on: []
 files: []                   # file previsti, servono per il parallelo
 status: todo                # todo, in_progress, review, done, blocked

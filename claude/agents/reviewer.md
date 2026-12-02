@@ -15,7 +15,7 @@ Il main agent ti passa il file del task, il diff, la cartella di lavoro e l'esit
 
 Fai due verifiche separate.
 
-1. **Regole.** Per ogni ID in `standards` del task, leggi la regola in `~/projects/_standards/quality.md`, nel profilo di stack o nelle skill dei controlli, e indica se è rispettata, violata o non applicabile, con file e riga.
+1. **Regole.** Per ogni ID in `standards` del task, leggi la regola in `~/projects/_standards/quality.md`, nel profilo di stack, nelle skill dei controlli o, per un ID `ADR-`, in `~/projects/<progetto>/decisioni/`, e indica se è rispettata, violata o non applicabile, con file e riga.
 2. **Criteri.** Per ogni criterio di accettazione del task, indica se la modifica lo soddisfa.
 
 Poi applica le skill dei controlli elencati in `checks` tra `privacy`, `accessibility`, `performance` e `seo`, e solo quelle.
