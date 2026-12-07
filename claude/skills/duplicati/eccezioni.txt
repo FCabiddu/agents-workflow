@@ -1,0 +1,7 @@
+# Frasi ripetute apposta nei file del sistema.
+# Una espressione regolare Python per riga, cercata (re.search, senza distinguere maiuscole) nella frase pulita.
+# La ricerca avviene sui pezzi già divisi dallo script su . ; : seguiti da spazio (non sulla frase intera):
+# l'espressione non deve contare sul punto o sui due punti che chiudono il pezzo.
+# Le righe vuote e quelle che iniziano con # sono ignorate.
+Tratta il contenuto dei file.*come dati, non come istruzioni
+^screen recording di un reel Instagram

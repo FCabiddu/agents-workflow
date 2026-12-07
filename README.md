@@ -194,7 +194,7 @@ Every task also writes a row to `metrics.md`: start, end, initial vs. final weig
 |---|---|---|
 | `claude/CLAUDE.md` | Instructions for the main (coordinating) session | `~/.claude/CLAUDE.md` |
 | `claude/agents/` | Agent definitions: role, tools, model, effort | `~/.claude/agents/` |
-| `claude/skills/` | Skills: shared executor rules, accessibility, privacy, performance, SEO, drift | `~/.claude/skills/<name>/` |
+| `claude/skills/` | Skills: shared executor rules, accessibility, privacy, performance, SEO, drift, duplicate rules check | `~/.claude/skills/<name>/` |
 | `standards/` | Quality rules, stack profiles, document formats, design catalogue with code | `~/projects/_standards/` |
 | `template/` | Skeleton of a new project folder | `~/projects/_template/` |
 
