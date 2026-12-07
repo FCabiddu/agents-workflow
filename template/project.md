@@ -45,7 +45,7 @@ Indice di `docs/`: cosa contiene ogni documento e quando leggerlo.
 
 ## Regole dell'utente
 
-Ok e regole date dall'utente per questo progetto, con data e parole dell'utente. Gli ok di una feature accettata che concedevano qualcosa passano in `regole-archivio.md`; divieti e chiusure restano.
+Ok e regole date dall'utente per questo progetto, con data e parole dell'utente. Gli ok di una feature accettata che concedevano qualcosa passano in `regole-archivio.md`, e così un ok per un numero preciso di lanci o di azioni appena è esaurito; divieti e chiusure restano.
 
 ## Divieti
 
