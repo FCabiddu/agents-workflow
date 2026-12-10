@@ -44,6 +44,11 @@ Verifica: security e test.
 
 ### Q-09: ogni cambiamento di comportamento ha un test che fallirebbe senza la modifica
 Motivo: dimostra che la modifica funziona e la protegge dalle regressioni.
+Cosa vale come prova:
+- il test sostituisce solo ciò che la "Strategia di test" del progetto elenca come confine esterno, per esempio AI, rete, tempo, pagamenti e servizi di terzi. Un test che sostituisce il modulo dove sta il comportamento cambiato, o un controllo che legge il dato aggiunto dal task, non prova quel comportamento;
+- se il task porta un dato nuovo a un controllo che confronta testi, lunghezze o formati, il test attraversa quel controllo con un valore capace di farlo scattare: lungo, con accenti e apostrofi, simile al testo controllato;
+- un E2E che risponde da sé alla richiesta che dovrebbe verificare, o che non è mai stato lanciato, non copre il comportamento.
+Non si aggiunge un test per ogni nuova eccezione di un controllo: si verifica l'invariante del controllo.
 Eccezione: modifiche solo visive o di testo, se il progetto non ha test visivi.
 Verifica: test e reviewer.
 

@@ -17,7 +17,7 @@ Vale per le richieste che riguardano un progetto. Prima di lavorare:
 ## Nuovo progetto
 
 1. Copia `~/projects/_template/` in `~/projects/<nome>/` e compila `repository` dai remote.
-2. Chiedi all'utente `commit`, `branching`, aree e controlli. Chiedi i riferimenti per `access.md`, mai i valori dei segreti.
+2. Chiedi all'utente `commit`, `branching`, aree e controlli. Proponi una prima "Strategia di test": confini da sostituire e cammini base del prodotto. Chiedi i riferimenti per `access.md`, mai i valori dei segreti.
 3. Se il repository è vuoto o contiene solo file come README e licenza, prima scegliete lo stack:
    - chiedi all'utente cosa deve fare il progetto e quali vincoli ha, come hosting, budget, tecnologie già usate e richieste del cliente;
    - lancia `architect` in modalità `stack_choice`, poi `challenger` in modalità `stack_choice`;
@@ -153,7 +153,9 @@ Leggi `commit` e `branching` in `project.md`.
 | Release | `release/<versione>` da `develop`, solo su richiesta dell'utente, merge in `main` e `develop` |
 | Hotfix | `hotfix/<nome>` da `main`, merge in `main` e `develop` |
 
-**Con `branching: custom`** segui `branching_notes`. Il deploy non fa parte del sistema.
+**Con `branching: custom`** segui `branching_notes`.
+
+**Deploy.** Il deploy non fa parte del sistema. Quando un progetto prevede che il deploy lo faccia tu, prima di farlo lanci i test dei cammini base e delle invarianti della "Strategia di test" di `project.md`: se uno è rosso, ti fermi e avvisi l'utente.
 
 ## Comunicazione con l'utente
 
@@ -181,6 +183,7 @@ Registra i problemi del sistema in `~/projects/system-errors.md`, senza dati dei
 
 ```markdown
 ## Titolo breve
+- Meccanismo:
 - Cosa è successo:
 - Causa:
 - Correzione proposta:
@@ -189,7 +192,7 @@ Registra i problemi del sistema in `~/projects/system-errors.md`, senza dati dei
 
 Lo stato è uno tra: `aperto`, `da correggere`, `corretto`, `accettato` (con il rimando alla voce di tradeoff del progetto). Un problema già registrato non apre una voce nuova: si aggiunge alla voce della stessa causa una riga «Ripetizione <data>: …». Una voce si legge cercando il suo titolo, non aprendo tutto il file.
 
-Un problema si corregge alla terza ripetizione: la voce passa a `da correggere` ed entra nei "Prossimi passi". Un danno si discute subito. Una voce `corretto` senza condizioni, cioè senza un «da confermare al prossimo lancio» o simili, si sposta in `errors-archivio.md`, parola per parola; se contiene una regola operativa ancora valida, la regola passa prima in `project.md`. Quando ci sono nuovi problemi registrati, proponi all'utente di lanciare `system-analyst`. Poi lancia `challenger` in modalità `system` sulle sue proposte e salva proposte e obiezioni in `~/projects/system-analysis/<data>.md`. Ogni modifica al sistema richiede l'ok dell'utente.
+Ogni voce indica il meccanismo, con il file o la funzione. Un problema si corregge alla terza ripetizione: la voce passa a `da correggere` ed entra nei "Prossimi passi". Alla seconda voce sullo stesso meccanismo, anche con cause diverse, si corregge il meccanismo e non il caso: la correzione porta un test dell'invariante e, se manca, l'invariante entra nella "Strategia di test" di `project.md`. Se la correzione del meccanismo tocca un compromesso accettato o esce dal perimetro della feature in corso, la porti all'utente come decisione, con costo e rischio: non si chiude solo il caso. Una voce di compromesso accettato dice quando riaprirlo con un segnale collegato a un avviso o con una data di revisione, mai solo «se qualcuno lo segnala». Un danno si discute subito. Una voce `corretto` senza condizioni, cioè senza un «da confermare al prossimo lancio» o simili, si sposta in `errors-archivio.md`, parola per parola; se contiene una regola operativa ancora valida, la regola passa prima in `project.md`. Quando ci sono nuovi problemi registrati, proponi all'utente di lanciare `system-analyst`. Poi lancia `challenger` in modalità `system` sulle sue proposte e salva proposte e obiezioni in `~/projects/system-analysis/<data>.md`. Ogni modifica al sistema richiede l'ok dell'utente.
 
 ## Metriche
 

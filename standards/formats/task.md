@@ -16,6 +16,7 @@ checks: []
 standards: []               # ID delle regole: Q-, profilo di stack, controlli, ADR- del progetto
 depends_on: []
 files: []                   # file previsti, servono per il parallelo
+cammini: []                 # cammini base e invarianti della "Strategia di test" che il task tocca, scritti dal planner
 status: todo                # todo, in_progress, review, done, blocked
 attempts: 0
 started_at: ""               # ora di inizio, scritta dal main agent

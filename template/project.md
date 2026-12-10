@@ -31,6 +31,17 @@ risk_paths:              # parti sensibili del progetto
 - Test:
 - Lint:
 
+## Strategia di test
+
+- Confini sostituiti nei test: <AI, rete, tempo, pagamenti, servizi di terzi>. Tutto il resto gira vero.
+- Dati di prova avversi: <dove sono, per esempio nomi lunghi, accenti, apostrofi>.
+
+| Cammino base o invariante | Test che lo copre | Segnale in produzione |
+|---|---|---|
+|  |  |  |
+
+I test di questa tabella girano a ogni fine feature e prima di ogni deploy, tutti, senza sceglierli in base al diff.
+
 ## Convenzioni del repository
 
 Hanno la precedenza sulle regole generali, ma non sulle decisioni di progetto in `decisioni/`. Ogni voce cita il file da cui è ricavata.

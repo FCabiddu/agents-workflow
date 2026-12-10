@@ -39,3 +39,7 @@ Una parola, un solo significato. Vale per le istruzioni del sistema: `CLAUDE.md`
 | mandato di autonomia | L'ok esplicito dell'utente a lavorare senza fermarsi su feature nominate | delega |
 | produzione | L'ambiente usato dagli utenti reali, con i loro dati | live, prod |
 | difetto accettato | Un problema noto che l'utente decide di tenere, registrato come tradeoff | bug noto |
+| cammino base | Un uso del prodotto che deve funzionare sempre, qualunque feature cambi, per esempio «creo un personaggio e la prima scena parte». Elencato nella "Strategia di test" di `project.md` con il test che lo copre | percorso base, flusso, happy path |
+| invariante | Una regola che vale per tutto il prodotto e non per una sola feature, per esempio «un testo già visibile al giocatore non fa scattare il filtro». Elencata nella "Strategia di test" con il test che la verifica | proprietà generale |
+| meccanismo | Il controllo o il pezzo di codice da cui nasce un errore, indicato con il file o la funzione, non con un nome libero | componente |
+| strategia di test | La sezione di `project.md` che dice cosa si sostituisce nei test, quali sono i cammini base e le invarianti, con i loro test e i segnali di produzione | test plan |
