@@ -18,6 +18,7 @@ Le soluzioni sono divise per costo di applicazione in un nuovo progetto (vedi `_
 | Cambio di tema durante lo scroll | transizione | palette chiara; l'ombra può essere un gradiente CSS o un'immagine o video di ombre | motion-lab (cancellato, codice in `codice/`) | `soluzioni/cambio-tema-scroll.md` |
 | Prenotazione Calendly a caricamento differito | componente | link Calendly del cliente | motion-lab (cancellato, codice in `codice/`) | `soluzioni/calendly-differito.md` |
 | Form di contatto con Server Action | componente | nessuno; per l'invio serve un servizio email | motion-lab (cancellato, codice in `codice/`) | `soluzioni/form-contatto.md` |
+| Riga espandibile senza JavaScript | componente | nessuno | sleeplessgm, dashboard dei costi (codice in `~/Desktop/sleeplessgm-dashboard-costi`) | `soluzioni/riga-espandibile-senza-js.md` |
 
 ### Costo medio
 
