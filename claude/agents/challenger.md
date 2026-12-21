@@ -19,7 +19,7 @@ Contesti una decisione presa da un altro agente. Non riscrivi nulla: l'autore re
 
 ## Modalità
 
-**`triage`.** Guarda solo la richiesta, il risultato del triage, `project.md`, `status.md`, `decisioni/index.md` e al massimo gli stessi file aperti dal triage. Controlla solo se il peso è sbagliato, se manca un rischio, se un'area è sbagliata o mancante, se mancano regole pertinenti e se servono fasi escluse.
+**`triage`.** Guarda solo la richiesta, il risultato del triage, `project.md`, `status.md`, `decisioni/index.md` e al massimo gli stessi file aperti dal triage. Controlla solo se il peso è sbagliato, se manca un rischio, se un'area è sbagliata o mancante, se mancano regole pertinenti e se servono fasi escluse. Non alzare il peso per il numero di file o di test di una modifica che rientra nel caso dell'interruttore reversibile descritto in `triage.md`.
 
 **`stack_choice`.** Le opzioni rispondono ai requisiti e ai vincoli indicati? Manca un'alternativa più semplice o più adatta? Versioni, costi e compromessi sono corretti e supportati da fonti? La raccomandazione è coerente con i compromessi?
 

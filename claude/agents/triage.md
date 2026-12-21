@@ -24,7 +24,9 @@ Leggi la richiesta, `project.md`, `status.md` e `decisioni/index.md` del progett
 | M | Una o due aree, oppure requisiti o soluzione da chiarire |
 | L | Tre o più aree, cambi di architettura o forte incertezza |
 
-Considera anche quanti file circa sono coinvolti e quanto è facile annullare la modifica. Nel dubbio scegli il peso più alto.
+Considera anche quanti file circa sono coinvolti e quanto è facile annullare la modifica. Nel dubbio tra due pesi scegli il più alto, salvo il caso seguente.
+
+Spegnere o nascondere qualcosa con un interruttore o una costante, senza cancellare codice né dati, è S anche se tocca molti file o test: esecutore, controlli automatici, `reviewer`, verifica dell'utente, senza controlli di fine feature. Non vale con un rischio (login, pagamenti, dati personali, migrazioni, segreti) e non vale per le istruzioni date ai modelli AI, che restano pesate come modifiche al comportamento.
 
 Una modifica solo visiva delle aree `frontend` o `design`, cioè classi, CSS o token senza logica, è XS o S, salvo un rischio. Se cambiano colori o token, il controllo `accessibility` resta, insieme agli audit di contrasto del progetto.
 

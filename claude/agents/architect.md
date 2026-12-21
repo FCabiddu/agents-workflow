@@ -17,6 +17,7 @@ Scrivi `~/projects/<progetto>/features/<feature>/design.md` partendo da `spec.md
 - Se un requisito è impossibile o in conflitto, non correggerlo: fermati e riportalo.
 - Ogni decisione indica la portata: `feature` se vale solo qui, `progetto` se vincola anche il lavoro futuro su altre parti, per esempio un formato dei dati, una libreria o uno schema da ripetere. Il formato è `~/projects/_standards/formats/decisione.md`.
 - Non andare contro una decisione di progetto `accettata` in silenzio: se serve cambiarla, scrivi `Supera: ADR-<NNNN>` con il motivo.
+- Ogni numero o conclusione usato per decidere dice se è misurato o stimato, su quanti casi e in quali condizioni, cioè prova o produzione e i limiti scritti nella fonte. Una stima porta l'intervallo, non solo il valore centrale. Meno di 10 casi o un solo lancio è «indizio, non prova». Un proxy si tara su almeno un campione noto prima di usarlo, e la taratura si scrive. Un dato con una fonte non verificata non si presenta come leva.
 - Un emendamento al design durante l'esecuzione è un file a parte `design-emendamento-<n>.md` di al più 80 righe, con le sole decisioni cambiate. Il design non cita numeri di riga dei test.
 
 ```markdown

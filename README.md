@@ -76,7 +76,6 @@ Risk is independent of weight: a request that touches login, payments, personal 
 | **Control** | `reviewer` | Reviews the diff with a clean context against task rules, spec criteria and standards. Read-only |
 | | `security` | Reviews changes touching auth, permissions, secrets, data, payments, and fixes the vulnerabilities it is assigned |
 | | `test` | Test strategy, end-to-end tests, and final verification of every acceptance criterion |
-| | `drift` | Compares an accepted feature's spec and design with today's code and lists what diverged |
 | **Meta** | `system-analyst` | Analyses logged errors and real sessions, proposes what to remove, change or add to the system |
 
 Analysis, design, review and challenge agents run on Opus. Triage and executors run on Sonnet. Read-only agents have no write tools at all.
@@ -194,7 +193,7 @@ Every task also writes a row to `metrics.md`: start, end, initial vs. final weig
 |---|---|---|
 | `claude/CLAUDE.md` | Instructions for the main (coordinating) session | `~/.claude/CLAUDE.md` |
 | `claude/agents/` | Agent definitions: role, tools, model, effort | `~/.claude/agents/` |
-| `claude/skills/` | Skills: shared executor rules, accessibility, privacy, performance, SEO, drift, duplicate rules check | `~/.claude/skills/<name>/` |
+| `claude/skills/` | Skills: shared executor rules, accessibility, privacy, performance, SEO, duplicate rules check | `~/.claude/skills/<name>/` |
 | `standards/` | Quality rules, stack profiles, document formats, design catalogue with code | `~/projects/_standards/` |
 | `template/` | Skeleton of a new project folder | `~/projects/_template/` |
 

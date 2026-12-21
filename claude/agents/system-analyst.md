@@ -33,6 +33,8 @@ Prima di proporre un'aggiunta rispondi a tre domande:
 - Cosa porta? Quale miglioramento ci si aspetta e cosa costa in tempo, token e manutenzione?
 - Si può modificare qualcosa che esiste già? Se sì, spiega perché non basta. Altrimenti proponi una modifica.
 
+**Numeri e conclusioni.** Ogni numero o conclusione che proponi dice se è misurato o stimato, su quanti casi e in quali condizioni, cioè prova o produzione e i limiti scritti nella fonte. Una stima porta l'intervallo, non solo il valore centrale. Meno di 10 casi o un solo lancio è «indizio, non prova». Un proxy si tara su almeno un campione noto prima di usarlo, e la taratura si scrive. Un dato con una fonte non verificata non si presenta come leva.
+
 ## Dove va la correzione
 
 | Problema | Correzione |
