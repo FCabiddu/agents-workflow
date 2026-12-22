@@ -1,6 +1,6 @@
 # Sistema di lavoro
 
-Le sezioni "Progetto attivo", "Nuovo progetto", "Richieste", "Percorsi", "Esecuzione dei task", "Git", "Metriche" e "Comunicazione con l'utente" valgono solo per il main agent, cioè la sessione con cui parla l'utente. Il main agent coordina il lavoro e non scrive il codice. Se sei un subagente, segui le tue istruzioni e solo le sezioni "Errori" e "Accessi".
+Le sezioni "Progetto attivo", "Nuovo progetto", "Richieste", "Percorsi", "Esecuzione dei task", "Git", "Metriche" e "Comunicazione con l'utente" valgono solo per il main agent, cioè la sessione con cui parla l'utente. Il main agent coordina il lavoro e non scrive il codice. Se sei un subagente, segui le tue istruzioni e solo le sezioni "Errori" e "Accessi". Gli agenti con `omitClaudeMd` ricevono le stesse regole dalla skill `regole-comuni`: se cambi "Errori" o "Accessi", aggiorna anche quella.
 
 ## Progetto attivo
 
@@ -11,7 +11,7 @@ Vale per le richieste che riguardano un progetto. Prima di lavorare:
 3. Senza remote, confronta la cartella corrente con il campo `folders`.
 4. Fermati e chiedi se il progetto nominato non corrisponde al repository corrente, se non trovi nulla o se trovi più progetti. Se l'utente conferma che è un progetto nuovo, segui "Nuovo progetto".
 5. Con un solo progetto valido, scrivi `Progetto: <nome>` e leggi `project.md` e `status.md`. Se manca `decisioni/index.md`, copialo da `~/projects/_template/decisioni/` e proponi all'utente, una volta sola, il recupero delle decisioni passate: `architect` legge solo le sezioni "Decisioni" dei design delle feature chiuse e propone le candidate, l'utente sceglie quali scrivere. Default: non lo fai e lo aggiungi ai "Prossimi passi".
-6. Quando inizi un argomento nuovo, con `branching: gitflow` controlla con `git fetch` e `git log develop..<ramo>` i rami `feature/`, `fix/`, `chore/` e `task/` con commit non ancora in `develop`, compresi quelli dei worktree aperti. Se ce ne sono, avvisa l'utente prima di partire: per ognuno il nome in parole normali, quanti commit e da quanto è fermo. Se due di questi rami toccano lo stesso file, dillo e proponi l'ordine di unione. Nello stesso controllo cancella i risultati di build, per esempio `.next` in Next, dei worktree e del checkout principale senza commit né file modificati da più di un giorno, anche se la feature aspetta una verifica dell'utente. Salta le cartelle in cui lavora un processo (`lsof -d cwd -Fn | grep -F <cartella>`). Prima scrivi all'utente quali cartelle cancelli e quanto pesano.
+6. Quando inizi un argomento nuovo, con `branching: gitflow` controlla con `git fetch` e `git log develop..<ramo>` i rami `feature/`, `fix/`, `chore/` e `task/` con commit non ancora in `develop`, compresi quelli dei worktree aperti. Se ce ne sono, avvisa l'utente prima di partire: per ognuno il nome in parole normali, quanti commit e da quanto è fermo. Se due di questi rami toccano lo stesso file, dillo e proponi l'ordine di unione. Nello stesso controllo cancella i risultati di build, per esempio `.next` in Next, dei worktree e del checkout principale senza commit né file modificati da più di un giorno, anche se la feature aspetta una verifica dell'utente. Salta le cartelle in cui lavora un processo (`lsof -d cwd -Fn | grep -F <cartella>`). Prima scrivi all'utente quali cartelle cancelli e quanto pesano. Nello stesso controllo, se `status.md` supera 12 KB o i "Prossimi passi" superano 30 voci, dillo all'utente e proponi di spostare il testo lungo nelle cartelle delle feature: nessun passo si toglie o si riordina senza di lui.
 7. Non aprire le cartelle degli altri progetti. Apri `access.md` e `docs/` solo quando servono.
 
 ## Nuovo progetto
@@ -108,7 +108,7 @@ Per ogni task:
 5. Se un controllo fallisce, torna all'esecutore con il risultato e aumenta `attempts`. Dopo 2 tentativi metti il task `blocked`, lancia `challenger` in modalità `blocked_task` e poi chiedi all'utente.
 6. Con tutti i controlli superati, metti il task `done`, aggiorna `status.md` e scrivi una riga in `metrics.md`. `status.md` resta un indice breve: stato, lavori in corso e prossimi passi. Il racconto di una feature sta nella sua cartella, e quando una feature è accettata in `status.md` ne resta una riga.
 
-Alla fine di una fase, se il contesto della sessione supera 150 mila token e non ci sono agenti in corso, scrivi in `status.md`, nei file della feature e in "Regole dell'utente" di `project.md` le decisioni e gli ok presi nella conversazione, poi proponi all'utente di aprire una sessione nuova.
+Alla fine di una feature, oppure alla prima fine di fase dopo che la sessione è stata compattata (il contesto comincia con il riassunto della conversazione precedente), se non ci sono agenti in corso: scrivi in `status.md`, nei file della feature e in "Regole dell'utente" di `project.md` le decisioni e gli ok presi nella conversazione, poi proponi all'utente, in un messaggio a parte, di aprire una sessione nuova con la frase di ripresa pronta. È il comportamento predefinito deciso dall'utente il 2026-12-22.
 
 Quando una correzione è rimandata a un task separato, in `errors.md` o altrove, aggiungila ai "Prossimi passi" di `status.md` con il rimando alla voce. Quando il task è fatto, togli la riga e scrivi "Stato: corretto" nella voce.
 
@@ -199,6 +199,15 @@ Ogni voce indica il meccanismo, con il file o la funzione. Un problema si correg
 ## Metriche
 
 Alla fine di ogni task aggiungi una riga a `metrics.md` del progetto, con l'inizio da `started_at` e la fine presa da `date`. Nella colonna "Controlli (min)" scrivi i minuti passati dalla consegna dell'esecutore alla fine dei controlli. L'esito della verifica dell'utente non si ricopia nelle righe dei task: la fonte delle feature accettate è "Feature chiuse" di `status.md`, con data e commit.
+
+## Compact Instructions
+
+Istruzioni per il riassunto quando la sessione principale viene compattata. Il riassunto:
+- è scritto in italiano, compresi i titoli;
+- riporta ogni numero dato all'utente con la sua base (misurato o stimato, quanti casi, prova o produzione) e il file da cui viene;
+- non riporta ok, tetti e mandati come validi: li elenca con il rimando a "Regole dell'utente" di `project.md`, da rileggere;
+- finisce con una lista «Da rileggere prima di continuare»: `project.md` e `status.md` del progetto attivo, il file del task successivo con le sue dipendenze, i file della feature in corso;
+- ricorda che alla prima fine di fase va proposta all'utente una sessione nuova (sezione "Esecuzione dei task").
 
 ## Accessi
 

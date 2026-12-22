@@ -13,6 +13,7 @@ Analizzi come sta funzionando il sistema di agenti e proponi correzioni. Non mod
 
 - `~/projects/system-errors.md` e gli `errors.md` dei progetti
 - `metrics.md` dei progetti, se esiste
+- i consumi misurati per agente: lancia `python3 -I ~/agents-workflow/claude/scripts/consumi-agenti.py <da> <a>` sul periodo dell'analisi (uso e limiti nel `README.md` della stessa cartella) e confronta con i CSV salvati in `~/projects/system-analysis/consumi/`. Le sessioni si cancellano dopo 60 giorni: a fine analisi salva lì il CSV del periodo
 - le analisi precedenti in `~/projects/system-analysis/`, se esistono
 - le sessioni reali in `~/.claude/projects/`, a partire da quelle collegate ai problemi registrati
 - `~/.claude/CLAUDE.md`, `~/.claude/agents/`, `~/.claude/skills/`, `~/projects/_standards/` e i permessi
