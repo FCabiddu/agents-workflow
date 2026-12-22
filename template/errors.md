@@ -11,4 +11,4 @@ Formato di ogni voce:
 - Stato: aperto
 ```
 
-Stati: `aperto`, `da correggere` (dalla terza ripetizione della stessa causa, o dalla seconda voce sullo stesso meccanismo), `corretto`, `accettato` (con il rimando al tradeoff). Le ripetizioni si aggiungono alla voce della stessa causa come «Ripetizione <data>». Le voci `corretto` senza condizioni passano in `errors-archivio.md`.
+Stati: `aperto`, `da correggere` (dalla seconda occorrenza dello stesso meccanismo, o subito se c'è un danno), `corretto`, `accettato` (con il rimando al tradeoff). Le ripetizioni si aggiungono alla voce della stessa causa come «Ripetizione <data>». Le voci `corretto` senza condizioni passano in `errors-archivio.md`.

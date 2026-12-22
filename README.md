@@ -165,10 +165,10 @@ There is also a **design catalogue** (`standards/design/`): reusable UI and moti
 | Production: reads, writes, migrations, deploys | Irreversible or customer-facing |
 | Secrets, accounts, permissions | Security |
 | Database writes, E2E runs | Side effects |
-| Paid AI or paid services | Cost. Allowed only within call and run caps I write in `project.md`, after a dry run up to the first spending point |
+| Paid AI or paid services | Cost. Allowed only within a per-feature budget and a per-launch cap I write in `project.md`, after a dry run up to the first spending point |
 | Lowering weight or risk, accepting a defect as a trade-off | Quality |
 
-There is an explicit **autonomy mode**. If I ask in clear words to work without stopping, the scope, the covered features and the spending caps are written down first, and the session still stops at every item above.
+There is an explicit **autonomy mode**. If I ask in clear words to work without stopping, the scope, the covered features and the spending budget and caps are written down first, and the session still stops at every item above.
 
 ---
 
@@ -177,7 +177,7 @@ There is an explicit **autonomy mode**. If I ask in clear words to work without 
 ```mermaid
 flowchart LR
     E[Something goes wrong] --> L[Logged in errors.md<br/>what, cause, proposed fix]
-    L -->|3rd occurrence| F[Becomes a next step<br/>and gets fixed]
+    L -->|2nd occurrence or damage| F[Becomes a next step<br/>and gets fixed]
     L --> SA[system-analyst<br/>reads errors and sessions]
     SA --> CH[challenger<br/>objects to proposals]
     CH --> ME([I approve changes<br/>to the workflow])
@@ -192,6 +192,7 @@ Every task also writes a row to `metrics.md`: start, end, initial vs. final weig
 | Folder | Contents | Installed at |
 |---|---|---|
 | `claude/CLAUDE.md` | Instructions for the main (coordinating) session | `~/.claude/CLAUDE.md` |
+| `claude/procedure/` | Procedures read only when needed: new project, user verification, autonomy mode, paid runs | read from `~/agents-workflow/claude/procedure/` |
 | `claude/agents/` | Agent definitions: role, tools, model, effort | `~/.claude/agents/` |
 | `claude/skills/` | Skills: shared executor rules, accessibility, privacy, performance, SEO, duplicate rules check | `~/.claude/skills/<name>/` |
 | `standards/` | Quality rules, stack profiles, document formats, design catalogue with code | `~/projects/_standards/` |

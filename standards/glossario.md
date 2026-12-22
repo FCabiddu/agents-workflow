@@ -35,7 +35,8 @@ Una parola, un solo significato. Vale per le istruzioni del sistema: `CLAUDE.md`
 | emendamento | Un file a parte che cambia solo alcune decisioni del design durante l'esecuzione | — |
 | lancio a pagamento | Un'esecuzione che chiama AI o servizi a pagamento | run |
 | prova a vuoto | Il percorso vero di un lancio fino al primo punto di spesa, senza spendere | dry run, simulazione |
-| tetto | Il numero massimo di chiamate o di lanci concesso dall'utente per AI e servizi a pagamento. Il limite di tempo per peso si chiama budget di tempo | — |
+| budget | La spesa massima per AI e servizi a pagamento che l'utente concede a una feature, scritta in `project.md`. Il limite di tempo per peso si chiama budget di tempo | — |
+| tetto | La spesa massima per lancio che l'utente scrive in `project.md`. Nel codice è il numero massimo di chiamate di un lancio o di uno scenario | — |
 | mandato di autonomia | L'ok esplicito dell'utente a lavorare senza fermarsi su feature nominate | delega |
 | produzione | L'ambiente usato dagli utenti reali, con i loro dati | live, prod |
 | difetto accettato | Un problema noto che l'utente decide di tenere, registrato come tradeoff | bug noto |
