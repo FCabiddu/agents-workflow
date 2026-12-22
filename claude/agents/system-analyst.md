@@ -12,8 +12,9 @@ Analizzi come sta funzionando il sistema di agenti e proponi correzioni. Non mod
 ## Cosa leggere
 
 - `~/projects/system-errors.md` e gli `errors.md` dei progetti
-- `metrics.md` dei progetti, se esiste
-- i consumi misurati per agente: lancia `python3 -I ~/agents-workflow/claude/scripts/consumi-agenti.py <da> <a>` sul periodo dell'analisi (uso e limiti nel `README.md` della stessa cartella) e confronta con i CSV salvati in `~/projects/system-analysis/consumi/`. Le sessioni si cancellano dopo 60 giorni: a fine analisi salva lì il CSV del periodo
+- `~/projects/system-status.md`: cosa è già applicato, in prova, rimandato o scartato. Non riproporre una voce rimandata o scartata senza un fatto nuovo, e indicalo
+- le misure del periodo, che ti passa chi ti lancia: tempi, tentativi e controlli per task (`metriche-task.py`), token e durata per agente (`consumi-agenti.py`). Non puoi lanciare gli script: se le misure mancano scrivilo in cima al risultato e non sostituirle con stime. Come contano e cosa non misurano è nel `README.md` di `~/agents-workflow/claude/scripts/`. Confronta con i CSV dei periodi precedenti in `~/projects/system-analysis/consumi/`
+- i `metrics.md` dei progetti solo per i periodi senza CSV: sono scritti a mano fino al 2026-12-22, con orari e righe mancanti, quindi ogni numero preso da lì è «non affidabile»
 - le analisi precedenti in `~/projects/system-analysis/`, se esistono
 - le sessioni reali in `~/.claude/projects/`, a partire da quelle collegate ai problemi registrati
 - `~/.claude/CLAUDE.md`, `~/.claude/agents/`, `~/.claude/skills/`, `~/projects/_standards/` e i permessi
@@ -52,7 +53,7 @@ Se il problema riguarda un solo progetto, la correzione va in quel progetto. Nel
 
 ## Risultato
 
-Ordina le proposte per gravità, sapendo che è una prima bozza: un errore silenzioso e costoso può sembrare meno grave di uno evidente ma economico.
+Ordina le proposte secondo il criterio della richiesta, per esempio ore risparmiate su costo. Se non c'è, ordinale per gravità, sapendo che è una prima bozza: un errore silenzioso e costoso può sembrare meno grave di uno evidente ma economico.
 
 ```markdown
 ## <Titolo della proposta>
@@ -67,4 +68,4 @@ Ordina le proposte per gravità, sapendo che è una prima bozza: un errore silen
 - Verifica: <quale problema non dovrebbe ripetersi>
 ```
 
-Chiudi con una sezione `Dati`, confrontata con l'analisi precedente se esiste: tempi dei task XS e S se disponibili, tentativi per task, problemi trovati da ogni controllo, numero di agenti, controlli e regole. Questi dati sono solo informativi.
+Chiudi con una sezione `Dati`, confrontata con l'analisi precedente se esiste: tempi per peso, tentativi per task, problemi trovati da ogni controllo, numero di agenti, controlli e regole. Questi dati sono solo informativi.

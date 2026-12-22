@@ -13,7 +13,7 @@ One AI agent on a long task tends to lose context, skip checks, make decisions n
 
 - **Separation of roles.** The agent that writes the code is never the one that reviews it. The agent that makes a decision is never the one that challenges it.
 - **Proportional process.** A typo fix doesn't go through architecture review. A payment flow does.
-- **Everything on file.** Specs, designs, tasks, objections, checks and metrics live in versioned Markdown, so any session (human or AI) can pick the work up again.
+- **Everything on file.** Specs, designs, tasks, objections and checks live in versioned Markdown, so any session (human or AI) can pick the work up again.
 - **Decisions outlive features.** A design decision that binds the whole project is promoted, on acceptance, to a project-level decision record (ADR). Triage, architect, planner, reviewer and challenger read them, and changing one takes an explicit `Supera:` (supersedes).
 - **One word, one meaning.** A short glossary fixes the system's terms, in the spirit of ASD-STE100 controlled language: no synonyms across instructions and documents.
 - **Human in the loop where it counts.** Production, secrets, database writes, paid AI calls and final acceptance always need my explicit OK.
@@ -104,7 +104,6 @@ All projects live in one private workspace, with one folder per project:
     ├── status.md        ← short index: state, work in progress, next steps
     ├── access.md        ← references to secrets, never the values
     ├── errors.md        ← project errors, with occurrence count
-    ├── metrics.md       ← one row per task: weights, duration, attempts, check time
     ├── docs/
     ├── decisioni/       ← project-level decision records (ADR-NNNN), with an index
     └── features/<feature>/
@@ -183,7 +182,7 @@ flowchart LR
     CH --> ME([I approve changes<br/>to the workflow])
 ```
 
-Every task also writes a row to `metrics.md`: start, end, initial vs. final weight, attempts, issues found by checks, minutes spent in checks. That makes estimates, bottlenecks and costly checks visible.
+Metrics are measured, not written by hand: `metriche-task.py` joins each task file (initial vs. final weight, risks, attempts) with the saved sessions (start, end, executor and check minutes, launches), and `consumi-agenti.py` counts tokens and time per agent. That makes estimates, bottlenecks and costly checks visible.
 
 ---
 

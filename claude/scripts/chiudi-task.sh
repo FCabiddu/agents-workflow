@@ -32,9 +32,8 @@ Opzioni:
   --project <file>        project.md del progetto (in alternativa la variabile PROJECT_MD)
   --worktree <cartella>   worktree del task (se manca, lo trova da "git worktree list")
 
-Opzioni per la riga di metrics.md:
-  --task <nome>  --peso-iniziale <p>  --peso-finale <p>  --rischi <r>
-  --inizio <data-ora>  --fine <data-ora>  --tentativi <n>  --controlli-min <n>
+Le opzioni della vecchia riga di metrics.md (--task, --peso-iniziale, --peso-finale, --rischi,
+--inizio, --fine, --tentativi, --controlli-min) sono accettate e ignorate.
 FINE
 }
 
@@ -56,14 +55,7 @@ errore_uso() {
 
 PROJECT_MD="${PROJECT_MD:-}"
 WT=""
-M_TASK=""
-M_PESO_I="<PESO_INIZIALE?>"
-M_PESO_F="<PESO_FINALE?>"
-M_RISCHI="<RISCHI?>"
-M_INIZIO="<INIZIO?>"
-M_FINE=""
-M_TENTATIVI="<TENTATIVI?>"
-M_CONTROLLI="<CONTROLLI_MIN?>"
+IGNORATE=""
 CO="" TASK="" FEATURE="" ESITO=""
 NPOS=0
 
@@ -78,14 +70,7 @@ while [ $# -gt 0 ]; do
       case "$1" in
         --project) PROJECT_MD="$2" ;;
         --worktree) WT="$2" ;;
-        --task) M_TASK="$2" ;;
-        --peso-iniziale) M_PESO_I="$2" ;;
-        --peso-finale) M_PESO_F="$2" ;;
-        --rischi) M_RISCHI="$2" ;;
-        --inizio) M_INIZIO="$2" ;;
-        --fine) M_FINE="$2" ;;
-        --tentativi) M_TENTATIVI="$2" ;;
-        --controlli-min) M_CONTROLLI="$2" ;;
+        *) IGNORATE="$IGNORATE $1" ;;
       esac
       shift 2
       ;;
@@ -103,6 +88,8 @@ while [ $# -gt 0 ]; do
       ;;
   esac
 done
+
+[ -z "$IGNORATE" ] || err "AVVISO: opzioni ignorate, la riga di metrics.md non si scrive più:$IGNORATE"
 
 [ $NPOS -eq 4 ] || errore_uso "servono 4 argomenti, ricevuti $NPOS"
 [ -n "$PROJECT_MD" ] || errore_uso "manca il percorso di project.md (--project o PROJECT_MD)"
@@ -434,14 +421,4 @@ fi
 
 git -C "$CO" branch -d "$TASK" || pulizia_fallita "git branch -d $TASK non riuscito"
 
-# ---------------------------------------------------------------- riga per metrics.md
-
-NOME_FEATURE="${TASK#task/}"
-NOME_FEATURE="${NOME_FEATURE%/*}"
-[ -n "$M_TASK" ] || M_TASK="${TASK##*/}"
-[ -n "$M_FINE" ] || M_FINE="$(date '+%Y-%m-%d %H:%M')"
-
-echo "== Task chiuso. Nessun push. Riga per metrics.md:"
-printf '| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' \
-  "$(date '+%Y-%m-%d')" "$NOME_FEATURE" "$M_TASK" "$M_PESO_I" "$M_PESO_F" "$M_RISCHI" \
-  "$M_INIZIO" "$M_FINE" "$M_TENTATIVI" "$M_CONTROLLI"
+echo "== Task chiuso. Nessun push."

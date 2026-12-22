@@ -18,11 +18,7 @@ Chiude un task di una feature M o L: unisce `task/<feature>/<id>` nel ramo della
 
 Al posto di `--project` si può usare la variabile `PROJECT_MD`. Senza `--worktree` lo script lo trova da `git worktree list`.
 
-Argomenti facoltativi per la riga di `metrics.md`: `--task`, `--peso-iniziale`, `--peso-finale`, `--rischi`, `--inizio`, `--fine`, `--tentativi`, `--controlli-min`. I valori mancanti restano come segnaposto, per esempio `<INIZIO?>`. `Data` è oggi, `Fine` l'ora della chiusura, `Feature` e `Task` vengono dal nome del ramo. La riga è l'ultima stampata:
-
-```
-| Data | Feature | Task | Peso iniziale | Peso finale | Rischi | Inizio | Fine | Tentativi | Controlli (min) |
-```
+Lo script non stampa più la riga per `metrics.md`: le metriche le ricava [`metriche-task.py`](#metriche-taskpy). Le vecchie opzioni di quella riga (`--task`, `--peso-iniziale`, `--peso-finale`, `--rischi`, `--inizio`, `--fine`, `--tentativi`, `--controlli-min`) sono accettate e ignorate, con un avviso su stderr.
 
 ### Esito della suite
 
@@ -178,3 +174,67 @@ Su stdout: tabella per tipo di agente, tabella per tipo e modalità, righe scart
 Sui singoli modelli lo scarto dal programma arriva al 4% sui token in uscita e al 10% sulla scrittura in cache: il totale è un limite inferiore. Sommando tutte le righe senza deduplica, i token letti dalla cache risultano circa 1,8 volte quelli veri.
 
 I dati durano quanto le sessioni: Claude Code cancella quelle più vecchie di `cleanupPeriodDays`. Per confrontare periodi lontani, salva il CSV.
+
+## metriche-task.py
+
+Ricava le metriche per task (peso, tempi, lanci) dal blocco yaml dei file task e dalle sessioni di Claude Code, al posto delle righe di `metrics.md` scritte a mano. Sola lettura, tranne il CSV chiesto. Usa solo il Python di sistema e le funzioni di lettura di `consumi-agenti.py`, che deve stare nella stessa cartella.
+
+### Uso
+
+```sh
+~/agents-workflow/claude/scripts/metriche-task.py <da> <a> [--progetto <nome>] [--csv <file>] [--sessioni <cartella>] [--progetti <cartella>]
+```
+
+- `<da>` e `<a>`: date `AAAA-MM-GG`, ora locale, estremi compresi.
+- `--progetto`: il nome della cartella del progetto; un nome che non esiste è un errore.
+- `--csv`: il dettaglio, una riga per task. Una cella vuota vuol dire non misurato. Il file deve finire in `.csv` e non può stare nella cartella delle sessioni; uno che esiste si sovrascrive solo se la sua prima riga è l'intestazione del CSV di questo script.
+- `--sessioni` e `--progetti`: default `~/.claude/projects` e `~/projects`.
+
+Su stdout: riepilogo per peso finale (ogni valore con il numero di casi `n`), lanci non attribuiti per agente e motivo, task non ritrovati, cosa non è misurato.
+
+### Come conta
+
+- Task: i file `features/<feature>/tasks/<id>-<nome>.md` (anche `features/<a>/<b>/tasks/`), escluse le cartelle `_template`, `_standards`, `_archivio` e `worktrees`. Il blocco yaml può essere recintato o in testa al file tra righe `---`. Peso iniziale `weight_assigned`, finale `weight`; rischi, tentativi e stato come sono scritti oggi.
+- Lancio: un file di trascrizione di un subagente. Le riprese dello stesso agente restano un lancio.
+- Esecutore: `backend`, `frontend`, `mobile`, `database`, `devops`, `documentation`, `design`, e `test` o `security` in modalità `task`. Controllo: `reviewer`, e `test` o `security` in modalità `check` o `review`. Gli altri agenti non sono contati.
+- La modalità si legge nei primi 1500 caratteri del prompt: «modalità check», «Mode: check», «mode `review`», «`check` mode». Un lancio di `test` o `security` che non la indica non si indovina: va nella colonna `lanci_senza_modalita`, fuori dai minuti di esecutore e di controlli, e conta solo per la fine.
+- Inizio: primo lancio di un esecutore. Fine: ultima attività di un lancio attribuito. I minuti da inizio a fine sono di orologio.
+- Minuti di esecutore e di controlli: unione dei tratti di attività (lanci paralleli contati una volta), senza le attese di un messaggio e i silenzi oltre 15 minuti.
+- Un task sta nel periodo secondo il giorno del suo inizio; senza lanci di esecutore, del primo lancio; senza lanci, secondo `started_at`, ed è elencato come non ritrovato.
+- Un subagente con file di sessione di forma inattesa o illeggibile è scartato e contato nell'uscita.
+
+### Attribuzione
+
+Vale il prompt di lancio (il primo messaggio del subagente).
+
+1. Citazioni riconosciute: il percorso `features/<feature>/tasks/<id>-…`; `tasks/<id>-…` con la feature nominata prima (o l'unica nominata); «il file che inizia con <id>» vicino a `tasks`; «task <id> della feature <feature>».
+2. Conta come il riferimento è introdotto. «Task:», «il tuo task è», «task attuale» indicano il task del lancio. «vedi», «fonti», «contesto», «modello», «precedente», «dipende da», «dipendenze», «leggi prima», «schema di», «come nel», «same pattern as» lo presentano come riferimento, insieme ai file elencati con lui. Un task citato solo come riferimento non riceve il lancio, anche se è l'unico.
+3. Se un solo task è indicato come quello del lancio, vale lui. Altrimenti, tolti i riferimenti, vale il primo; se veniva dopo un riferimento e ne restano più d'uno, il lancio è `ambiguo`. Due o più task chiesti insieme («A e B», «A and B», un elenco, «due task») non si attribuiscono.
+4. Senza nessuna citazione di file vale il ramo `task/<feature>/<id>`, se nel prompt ce n'è uno solo.
+5. La modalità `feature_end` riguarda la feature, non un task.
+6. Il progetto viene dal percorso; se manca, è quello che ha quella feature con quell'id; con feature omonime decidono il prompt e la cartella di lavoro, altrimenti è `ambiguo`.
+
+Nel dubbio il lancio resta fuori. Il nome di un worktree, la descrizione del lancio e un «task 031» senza feature non bastano.
+
+### Limiti
+
+- Un lancio che presenta il proprio task con «Contesto:», «leggi prima» e simili, senza «Task:», resta fuori.
+- Un task che ha solo lanci di `test` o `security` senza modalità non ha inizio né minuti di esecutore e di controlli.
+- Un task fatto per intero dal coordinatore non ha lanci: risulta non ritrovato. Il lavoro della sessione principale non è misurato.
+- I task chiesti insieme perdono quei lanci, quindi i loro controlli risultano più bassi.
+- Un agente ripreso per lavorare su un altro task resta sul primo.
+- Una correzione o una diagnosi successiva che cita il task ne sposta la fine, anche di giorni.
+- Le sessioni cancellate (`cleanupPeriodDays`) non lasciano tracce: per confrontare periodi lontani, salva il CSV.
+
+### Taratura (2026-12-22)
+
+| Cosa | Campione | Confronto | Esito (misurato) |
+|---|---|---|---|
+| inizio, fine e lanci per task | 26 task di due progetti, a caso (seme 20261222) tra quelli avviati dall'8 al 22 dicembre | `jq` sulle chiamate `Agent` delle sessioni principali, per percorso completo del file | 23 uguali entro 1 minuto. 2 con inizio diverso di quasi 5 minuti: la sessione principale registra la chiamata di un agente lanciato da uno script quando finisce, lo script usa il primo messaggio dell'agente. 1 con 4 lanci in più: citano il task con «il file che inizia con», che il confronto non cerca |
+| attribuzione | lanci dall'8 al 21 dicembre | numero del task nella descrizione del lancio, che lo script non legge | uguali in 925 lanci su 925 che hanno un numero |
+| attribuzione | 45 lanci attribuiti, di cui 30 con più task citati e 3 per ramo | rilettura del prompt | 0 sbagliati nel campione. Una revisione indipendente ha poi trovato fuori dal campione un lancio dato a un task citato solo come riferimento e 4 lanci con la modalità non letta: corretti |
+| solo come riferimento | tutti i 3 lanci di tutto lo storico | rilettura del prompt | 1 giusto, 1 difendibile, 1 sbagliato: la preparazione di una prova manuale introdotta da «Contesto:» |
+| senza modalità | tutto lo storico | conteggio dello script | 5 lanci, nessuno tra quelli attribuiti a task dall'8 al 21 dicembre |
+| non attribuiti | 77 lanci di `backend`, `frontend`, `reviewer`, `test` e `security` non attribuiti prima delle correzioni (3 di questi oggi risultano `feature_end`) | rilettura dell'inizio del prompt | 5 riconducibili a un task solo da nome del worktree, cartella di lavoro temporanea o descrizione; gli altri sono lavori senza task, diagnosi o più task insieme |
+| minuti per task | tutti i 335 task ritrovati | un secondo codice, scritto a parte | prima delle correzioni del 2026-12-22: 319 uguali entro 0,1 minuti; dei 16 diversi, 6 erano limiti del codice di confronto |
+| task ritrovati | 343 task dall'8 al 21 dicembre | file dei task non ritrovati | 335 ritrovati (97,7%); degli 8 mancanti, 7 risultano dal file fatti dal coordinatore |
